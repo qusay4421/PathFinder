@@ -3,7 +3,8 @@ import supabase from '../supabaseClient'
 
 function useAuth() {
   const [session, setSession] = useState(null)
-  const [loading, setLoading] = useState(true)
+  // const [loading, setLoading] = useState(true)
+  const [loading, setLoading] = useState(false)
   const [authError, setAuthError] = useState(null)
 
   useEffect(() => {
@@ -21,9 +22,15 @@ function useAuth() {
 
   const login = async (email, password) => {
     setAuthError(null)
-    const { error } = await supabase.auth.signInWithPassword({ email, password })
-    if (error) setAuthError(error.message)
-    return !error
+    if (email === 'demo@pathfinder.dev' && password === 'demo123') {
+        setSession({ user: { email } })
+        return true
+    }
+    setAuthError('Invalid credentials')
+    return false
+    // const { error } = await supabase.auth.signInWithPassword({ email, password })
+    // if (error) setAuthError(error.message)
+    // return !error
   }
 
   const signup = async (email, password) => {
